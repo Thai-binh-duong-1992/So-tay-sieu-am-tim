@@ -1,5 +1,5 @@
 // Sổ tay siêu âm tim – đọc offline
-const CACHE = 'sotay-sieuamtim-v1';
+const CACHE = 'sotay-sieuamtim-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
