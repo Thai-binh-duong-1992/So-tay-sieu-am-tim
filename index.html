@@ -8679,6 +8679,7 @@ const KN=[["hẹp van ĐMC", "hẹp(?: van)? (?:đmc|động mạch chủ|chủ)
 ["thuyên tắc phổi", "thuyên tắc phổi|tắc mạch phổi|pe|tắc động mạch phổi|nhồi máu phổi"],
 ["TEE", "tee|toe|siêu âm(?: tim)? qua thực quản|qua thực quản|ete"],
 ["TTE", "tte|siêu âm(?: tim)? qua thành ngực"],
+["strain nhĩ trái", "strain nhĩ(?: trái)?|lars|lascd|lasct|la strain|sức căng nhĩ"],
 ["GLS", "gls|strain|sức căng(?: dọc)?(?: toàn bộ)?|speckle"],
 ["thuốc cản âm", "(?:thuốc )?cản âm|uea|contrast|sonovue|definity|lumason|optison|perflutren|chất tương phản"],
 ["bọt nước muối", "bọt(?: nước muối| khí| cản âm)?|bubble|nước muối(?: sinh lý)? lắc|agitated saline"],
@@ -8741,7 +8742,7 @@ const KN=[["hẹp van ĐMC", "hẹp(?: van)? (?:đmc|động mạch chủ|chủ)
 ["hẹp eo ĐMC", "hẹp eo|coarctation"],
 ["Eisenmenger", "eisenmenger"],
 ["tim bẩm sinh", "(?:tim )?bẩm sinh|achd"],
-["thai kỳ", "thai kỳ|mang thai|có thai|có bầu|thai phụ|chu sinh|mwho|sản phụ"],
+["thai kỳ", "thai kỳ|mang thai|có thai|có bầu|thai phụ|chu sinh|sản phụ"],
 ["vận động viên", "vận động viên|thể thao|athlete"],
 ["ung thư", "ung thư|hóa trị|anthracyclin|trastuzumab|ctrcd|độc tính(?: trên)? tim"],
 ["POCUS", "pocus|tại giường|rush"],
@@ -8784,6 +8785,9 @@ const KN=[["hẹp van ĐMC", "hẹp(?: van)? (?:đmc|động mạch chủ|chủ)
 ["độ II", "(?:độ|grade|giai đoạn|mức|type|típ|tuýp|loại|class|nhóm) (?:2|ii)"],
 ["độ III", "(?:độ|grade|giai đoạn|mức|type|típ|tuýp|loại|class|nhóm) (?:3|iii)"],
 ["độ IV", "(?:độ|grade|giai đoạn|mức|type|típ|tuýp|loại|class|nhóm) (?:4|iv)"],
+["ESC", "esc|eacts|esc eacts"],
+["ACC/AHA", "acc aha|aha acc|accf aha"],
+["ASE", "ase|eacvi|ase eacvi"],
 ["kháng đông", "kháng đông|chống đông|noac|doac|warfarin|apixaban|rivaroxaban|dabigatran|edoxaban|vka"],
 ["chống chỉ định", "chống chỉ định|không dùng|không được dùng|cấm|ccđ|không khuyến cáo|tránh"],
 ["chỉ định", "chỉ định(?! chống)|khi nào"],
@@ -8798,8 +8802,8 @@ const ME=new Set(['chỉ định','chống chỉ định','liều','biến chứ
 const BO=new Set('có còn được không thì là và hay hoặc với của cho khi nào gì sao nên phải bị bao nhiêu thế như ở tại đến tới viện vào ra bệnh nhân người bn trong sau trước lúc này đó kia các những một mà để từ về rồi đã đang sẽ cần làm dùng xử trí điều trị tôi mình bác sĩ hỏi ạ nhỉ vậy mấy lâu bằng theo thuốc nếu vẫn cũng nữa trên dưới ngoài quá giờ ngày tuần tháng phút loại cách thường hơn tôi em anh chị bạn chọn uống kéo dài đánh giá tác dụng nặng kèm giữ bằng cùng mới xong mức độ do cấp ở bị mà hiện nay tiêm'.split(' '));
 /* chữ hỏi chung chung: tính nhẹ, không báo thiếu */
 let S=[],N=0;
-const khoi=root=>[...root.querySelectorAll('li,tr,p,dd')].filter(e=>!e.querySelector('li,tr,p')&&!e.closest('.pn,.pn2,.crumb,.src-p,.hoi-x')&&!(e.tagName=='TR'&&!e.querySelector('td')));
-const chu=e=>{const c=e.cloneNode(true);c.querySelectorAll('sup,.rf,script,style').forEach(x=>x.remove());return(e.tagName=='TR'?[...c.children].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).join(' · '):c.textContent.replace(/\s+/g,' ').trim())};
+const khoi=root=>[...root.querySelectorAll('li,tr,p,dd,.box')].filter(e=>!e.querySelector('li,tr,p')&&!e.closest('.pn,.pn2,.crumb,.src-p,.hoi-x')&&!(e.tagName=='TR'&&!e.querySelector('td')));
+const chu=e=>{const c=e.cloneNode(true);c.querySelectorAll('sup,.rf,script,style').forEach(x=>x.remove());c.querySelectorAll('.lab').forEach(x=>x.append(' '));return(e.tagName=='TR'?[...c.children].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).join(' · '):c.textContent.replace(/\s+/g,' ').trim())};
 const dem=x=>x.trim().split(' ').length;
 const them=(b,p)=>{if(p.k)p.tk=p.t+' . '+p.k;const d=p.c.map(t=>({t,a:sach(t),b:st(sach(t))}));S.push({b,p,d,ta:sach(p.tk||p.t),tb:st(sach(p.tk||p.t)),tn:sach(p.t).trim().split(' ').filter(x=>!BO.has(x)).length||1,all:d.map(x=>x.a).join(' '),alb:d.map(x=>x.b).join(' ')});N+=d.length};
 const GIO={giờ:1,gio:1,ngày:24,ngay:24,tuần:168,tuan:168,tháng:720,thang:720,phút:1/60,phut:1/60};
@@ -8852,7 +8856,7 @@ window.HOI=HOI;
 
 (()=>{const A=[...document.querySelectorAll('article.view.doc')],bo=/^(cach-dung|viet-tat|tai-lieu|qr-lien-he|lien-ket-web|tu-van-anh)/,cc={'cong-cu':1,'mo-phong':1};
 document.documentElement.style.cssText+=';--hb:var(--card,#fff);--hi1:var(--ink,#1b2430);--hl:var(--ln,#d5dbe3);';document.head.insertAdjacentHTML('beforeend','<style>:root{--hc:var(--gh,#16324f);--ht:var(--card,#fff)}body::after{content:"";display:block;height:70px}</style>');
-const KH={'ap-luc-nhi-phai':'IVC xẹp, ước RAP','tp-tap-pasp':'TAPSE/PASP','nhi-trai-2':'LA strain','cung-luong':'cung lượng tim, VTI LVOT','hep-c-lflg':'hẹp ĐMC dòng thấp chênh áp thấp','vnt-ppm':'EOAi','vnt-huyet-khoi':'huyết khối van sinh học, kháng đông','gs-doc-2':'ABCDE','pocus-soc':'siêu âm trong sốc','dap-ung-dich':'nâng chân thụ động','huyet-dong-icu-2':'SAM, tắc nghẽn đường ra thất trái','day-dien-cuc':'hở van 3 lá do dây điện cực máy tạo nhịp','tee-tieu-nhi-2':'SEC, khói, sludge','tai-kham':'lịch siêu âm theo dõi bệnh van, bao lâu siêu âm lại','hep-2-la-ptmc':'nong van 2 lá','co-that':'co thắt màng ngoài tim','pfo':'đột quỵ, lỗ bầu dục','tam-truong-dac-biet':'tâm trương khi rung nhĩ','rung-nhi-do':'siêu âm khi rung nhĩ','can-am':'liều thuốc cản âm SonoVue','gs-dobutamine':'liều dobutamine, atropine','tee-chuan-bi':'nhịn ăn, an thần TEE','gls':'GLS bình thường','dmc-nguong':'Marfan, giãn gốc ĐMC mổ khi nào','hep-2-la':'diện tích van 2 lá, PHT','rung-nhi-do':'trung bình mấy nhịp'};
+const KH={'ap-luc-nhi-phai':'IVC xẹp, ước RAP','tp-tap-pasp':'TAPSE/PASP','nhi-trai-2':'LA strain','cung-luong':'cung lượng tim, VTI LVOT','hep-c-lflg':'hẹp ĐMC dòng thấp chênh áp thấp','vnt-ppm':'EOAi','vnt-huyet-khoi':'huyết khối van sinh học, kháng đông','gs-doc-2':'ABCDE','pocus-soc':'siêu âm trong sốc','dap-ung-dich':'nâng chân thụ động','huyet-dong-icu-2':'SAM, tắc nghẽn đường ra thất trái','day-dien-cuc':'hở van 3 lá do dây điện cực máy tạo nhịp','tee-tieu-nhi-2':'SEC, khói, sludge','tai-kham':'lịch siêu âm theo dõi bệnh van, bao lâu siêu âm lại','hep-2-la-ptmc':'nong van 2 lá','co-that':'co thắt màng ngoài tim','pfo':'đột quỵ, lỗ bầu dục','tam-truong-dac-biet':'tâm trương khi rung nhĩ','rung-nhi-do':'siêu âm khi rung nhĩ','can-am':'liều thuốc cản âm SonoVue','gs-dobutamine':'liều dobutamine, atropine','tee-chuan-bi':'nhịn ăn, an thần TEE','gls':'GLS bình thường','dmc-nguong':'Marfan, giãn gốc ĐMC mổ khi nào','hep-2-la':'diện tích van 2 lá, PHT','rung-nhi-do':'trung bình mấy nhịp','tee-tieu-nhi-3':'huyết khối tiểu nhĩ trước chuyển nhịp'};
 const nhe=id=>/^(ca-|tu-kiem-tra|mau-ket-qua|phieu-|diem-moi|hep-c-chi-dinh-2|mach-dui-2|vexus-2|ai-sa)/.test(id)?.85:/^thuat-ngu/.test(id)?.6:cc[id]?.6:1;
 const T=A.filter(a=>!bo.test(a.dataset.id)).map(a=>{const g=a.querySelector('.paper')||a,n=(a.querySelector('.pg-no')||{textContent:''}).textContent.match(/\d+\w?/);return{id:a.dataset.id,t:a.querySelector('.vt').textContent.trim(),no:n?n[0]:'',cc:cc[a.dataset.id],k:KH[a.dataset.id],nhe:nhe(a.dataset.id),c:cc[a.dataset.id]?[g.textContent.replace(/\s+/g,' ').trim().slice(0,240)]:HOI.khoi(g).map(HOI.chu)}});
 /* câu hỏi liều: chỉ tự mở trang khi đoạn tô có đúng tên thuốc kèm số và đơn vị */
@@ -8860,9 +8864,12 @@ const THUOC=new Set(['dobutamine','atropine','dipyridamole','adenosine','thuốc
 const SO=/\d(?:[.,]\d+)?\s*(?:[–-]\s*\d+(?:[.,]\d+)?\s*)?(?:mg|g|mL|ml|µg|μg|mcg|đơn vị|UI|IU)(?![A-Za-z])/;
 const CHUNG=new Set(['chỉ định','chống chỉ định','liều','biến chứng','thang điểm','bình thường','ngưỡng','báo cáo','công thức','khi nào siêu âm','phẫu thuật','dấu hiệu']);
 /* thêm hai điều kiện trước khi tự mở: tên trang có ít nhất một chữ chính của câu hỏi, và đoạn tô có chữ nặng ký nhất */
-const duyet=K=>{const U=K.U,r=K.R[0],key=U.filter(u=>!u.phu&&u.r&&u.co&&!CHUNG.has(u.ten)).sort((a,b)=>b.w-a.w),co=(R,x)=>R.test(x.a)||R.test(x.b);
+const duyet=K=>{const U=K.U,r=K.R[0],key=U.filter(u=>(!u.phu||u.goc)&&u.r&&u.co&&!CHUNG.has(u.ten)).sort((a,b)=>b.w-a.w),co=(R,x)=>R.test(x.a)||R.test(x.b);
+ if((r.s.p.nhe||1)<1)return false;
  if(key.length&&!key.some(u=>co(u.r,{a:r.s.ta,b:r.s.tb})))return false;
  if(!r.s.p.cc&&key.length&&r.D[0]&&!co(key[0].r,r.s.d[r.D[0].j])&&!(co(key[0].r,{a:r.s.ta,b:r.s.tb})&&(r.s.p.nhe||1)==1&&key[1]&&co(key[1].r,r.s.d[r.D[0].j])))return false;
+ if(key.some(u=>u.goc&&!co(u.r,{a:r.s.ta,b:r.s.tb})&&!co(u.r,r.s.d[r.D[0].j])))return false;
+ if(key.slice(0,3).some(u=>!co(u.r,{a:r.s.ta,b:r.s.tb})&&!co(u.r,r.s.d[r.D[0].j])))return false;
  if(!U.some(u=>u.ten=='liều'))return true;const t=[];U.forEach((u,i)=>{if(u.khai&&THUOC.has(u.ten))t.push(U[i+1]&&U[i+1].goc?U[i+1].r:u.r)});if(!t.length)return false;
  const M=r.D.filter(x=>x.v>=r.D[0].v*.8&&x.v>0).slice(0,3).map(x=>r.s.d[x.j]);return M.some(d=>SO.test(d.t)&&t.some(R=>R.test(d.a)||R.test(d.b)))};
 document.getElementById('hoi-home').innerHTML=HOI.hop(['Hẹp van ĐMC chênh áp thấp, EF giảm: làm DSE thế nào?','Chèn ép tim có dấu hiệu siêu âm gì?','Liều thuốc cản âm SonoVue bao nhiêu?']);
